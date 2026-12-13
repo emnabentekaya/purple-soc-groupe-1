@@ -1,0 +1,276 @@
+# Semaine 1 – Configuration de l'Attack Lab
+
+## 1. Présentation du projet
+
+L'objectif de l'Attack Lab est de mettre en place un environnement virtuel isolé permettant de simuler des attaques informatiques contrôlées contre une application web vulnérable.
+
+Cet environnement sera ensuite intégré au serveur SIEM Wazuh afin de centraliser les événements de sécurité, analyser les alertes et évaluer la capacité de détection des attaques.
+
+Le laboratoire est composé de deux machines virtuelles :
+
+- **Kali Linux :** machine attaquante.
+- **Ubuntu Linux :** machine victime hébergeant DVWA (Damn Vulnerable Web Application).
+
+Toutes les expérimentations doivent être réalisées exclusivement dans cet environnement isolé.
+
+## 2. Mise en place de l'environnement
+
+### 2.1. Plateforme de virtualisation
+
+- Logiciel de virtualisation : Oracle VirtualBox.
+- Machines virtuelles : Kali Linux et Ubuntu Linux.
+- Type de réseau : Internal Network (Réseau interne).
+- Nom du réseau interne : `SOC-LAB`.
+
+**Capture d'écran 1 : Configuration du réseau interne dans VirtualBox**
+
+[Emplacement réservé à la capture d'écran]
+
+---
+
+### 2.2. Machines virtuelles
+
+| Machine | Système d'exploitation | Rôle | Adresse IP |
+|---|---|---|---|
+| Attaquant | Kali Linux | Machine d'attaque | 192.168.10.20 |
+| Victime | Ubuntu Linux | Hébergement de DVWA | 192.168.10.10 |
+
+Interfaces réseau utilisées :
+
+- Kali Linux : `eth0`
+- Ubuntu Linux : `enp0s3`
+
+**Capture d'écran 2 : Machines virtuelles configurées dans VirtualBox**
+
+
+![ip-config-kali](kali-isolation.png)
+![ip-config-kali](ubuntu-isolation.png)
+
+
+---
+
+## 3. Installation et configuration de DVWA
+
+DVWA (Damn Vulnerable Web Application) a été installée sur la machine virtuelle Ubuntu.
+
+### 3.1. Composants nécessaires
+
+Les composants suivants ont été installés :
+
+- **Apache2 :** serveur web permettant d'héberger l'application.
+- **PHP :** environnement d'exécution de l'application.
+- **MariaDB :** système de gestion de base de données.
+- **Git :** outil utilisé pour récupérer le code source de DVWA.
+
+### 3.2. Déploiement de l'application
+
+Le code source de DVWA a été récupéré depuis son dépôt officiel :
+
+https://github.com/digininja/DVWA
+
+Le répertoire d'installation de l'application est :
+
+`/var/www/html/dvwa`
+
+**Capture d'écran 3 : Répertoire d'installation de DVWA sur Ubuntu**
+
+[Emplacement réservé à la capture d'écran]
+
+---
+
+### 3.3. Configuration de la base de données
+
+Une base de données MariaDB nommée `dvwa` a été créée.
+
+Un utilisateur dédié nommé `dvwa` a également été configuré et autorisé à accéder à cette base de données.
+
+Le fichier de configuration de la connexion à la base de données se trouve dans :
+
+`/var/www/html/dvwa/config/config.inc.php`
+
+L'initialisation de la base de données a ensuite été effectuée depuis la page de configuration de DVWA.
+
+**Capture d'écran 4 : Configuration de la base de données DVWA**
+
+[Emplacement réservé à la capture d'écran]
+
+### 3.4. Accès à l'application
+
+L'application DVWA a été accessible localement depuis Ubuntu à l'adresse suivante :
+
+`http://127.0.0.1/dvwa`
+
+Elle a également été accessible à distance depuis Kali Linux via :
+
+`http://192.168.10.10/dvwa`
+
+Le compte applicatif par défaut de DVWA a été utilisé pour la première connexion.
+
+**Capture d'écran 5 : Page de connexion de DVWA depuis Ubuntu**
+
+[Emplacement réservé à la capture d'écran]
+
+**Capture d'écran 6 : Accès à DVWA depuis Kali Linux**
+
+![dvwa-kali](dvwa-kali.png)
+
+*Remarque : les mots de passe de la base de données et de l'application ne sont volontairement pas inclus dans cette documentation.*
+
+---
+
+## 4. Configuration du réseau
+
+### 4.1. Création du réseau interne
+
+Les deux machines virtuelles ont été connectées au même réseau interne VirtualBox nommé :
+
+`SOC-LAB`
+
+Cette configuration permet aux machines virtuelles de communiquer entre elles sans être directement connectées au réseau physique de l'ordinateur.
+
+**Capture d'écran 7 : Configuration du réseau SOC-LAB sur Kali Linux**
+
+![SOC-LAB sur Kali](kali-isolation.png)
+
+**Capture d'écran 8 : Configuration du réseau SOC-LAB sur Ubuntu**
+
+![réseau SOC-LAB sur Ubuntu](ubuntu-isolation.png)
+
+### 4.2. Configuration des adresses IP statiques
+
+Des adresses IPv4 statiques ont été configurées à travers les paramètres réseau de chaque système d'exploitation.
+
+| Machine | Adresse IP | Masque de sous-réseau |
+|---|---|---|
+| Kali Linux | 192.168.10.20 | 255.255.255.0 |
+| Ubuntu Linux | 192.168.10.10 | 255.255.255.0 |
+
+Aucune passerelle par défaut ni aucun serveur DNS n'a été configuré pour ce réseau interne.
+
+**Capture d'écran 9 : Configuration IP statique sur Kali Linux**
+
+![ip-config-kali](kali-ip-config.png)
+
+**Capture d'écran 10 : Configuration IP statique sur Ubuntu**
+
+[Emplacement réservé à la capture d'écran]
+
+### 4.3. Vérification de la connectivité entre les machines
+
+La communication entre les deux machines a été testée dans les deux sens à l'aide de la commande `ping`.
+
+Depuis Kali Linux :
+
+```bash
+ping -c 4 192.168.10.10
+```
+
+Depuis Ubuntu Linux :
+
+```bash
+ping -c 4 192.168.10.20
+```
+
+**Résultat :** Les deux tests ont réussi. Les machines peuvent donc communiquer correctement à travers le réseau interne `SOC-LAB`.
+
+**Capture d'écran 11 : Test de connectivité depuis Kali vers Ubuntu**
+
+![Test de connectivité depuis Kali vers Ubuntu](connectivity-test-kali.png)
+
+**Capture d'écran 12 : Test de connectivité depuis Ubuntu vers Kali**
+
+[Emplacement réservé à la capture d'écran]
+
+### 4.4. Vérification de l'isolation Internet
+
+La connectivité Internet a également été testée depuis les deux machines virtuelles à l'aide de la commande :
+
+```bash
+ping -c 4 1.1.1.1
+```
+
+**Résultat observé :** Les deux machines ont indiqué que le réseau était inaccessible (`Network is unreachable`).
+
+Les adaptateurs réseau VirtualBox étaient configurés exclusivement sur le réseau interne `SOC-LAB`, sans connexion NAT ni accès réseau en mode Bridge.
+
+Cette configuration permet donc aux machines de communiquer entre elles tout en restant isolées du réseau externe.
+
+**Capture d'écran 13 : Vérification de l'absence de connexion Internet depuis Kali**
+
+[Emplacement réservé à la capture d'écran]
+
+**Capture d'écran 14 : Vérification de l'absence de connexion Internet depuis Ubuntu**
+
+[Emplacement réservé à la capture d'écran]
+
+---
+
+## 5. Création des snapshots
+
+Des snapshots ont été créés afin de sauvegarder l'état initial des machines virtuelles après leur installation et leur configuration.
+
+| Machine virtuelle | Nom du snapshot |
+|---|---|
+| Ubuntu Linux | `DVWA-Clean-Installation` |
+| Kali Linux | `Kali-Clean-Installation` |
+
+Ces snapshots constituent des points de restauration permettant de retrouver l'état sauvegardé des machines en cas de problème pendant les prochaines expérimentations.
+
+**Capture d'écran 15 : Snapshot de la machine virtuelle Ubuntu**
+
+[Emplacement réservé à la capture d'écran]
+
+**Capture d'écran 16 : Snapshot de la machine virtuelle Kali Linux**
+
+[Emplacement réservé à la capture d'écran]
+
+---
+
+## 6. Règles de sécurité et d'isolation
+
+Les règles suivantes doivent être respectées pendant toute la durée du projet :
+
+1. Toutes les attaques doivent être réalisées exclusivement contre les machines autorisées du laboratoire.
+2. Aucune attaque ne doit être effectuée contre des systèmes externes.
+3. Le laboratoire doit rester déconnecté du réseau physique et d'Internet pendant les simulations d'attaques.
+4. Des snapshots doivent être créés avant toute modification importante de la configuration.
+5. Les identifiants et les mots de passe ne doivent pas être publiés dans les dépôts GitHub.
+
+---
+
+## 7. Bilan de la première semaine
+
+Les objectifs de la première semaine ont été atteints :
+
+- [x] Création de la machine virtuelle Kali Linux.
+- [x] Création de la machine virtuelle Ubuntu Linux.
+- [x] Installation et initialisation de DVWA.
+- [x] Configuration du réseau interne VirtualBox.
+- [x] Configuration des adresses IP statiques.
+- [x] Vérification de la communication entre les deux machines.
+- [x] Accès à DVWA depuis Kali Linux.
+- [x] Vérification de l'isolation Internet.
+- [x] Création des snapshots initiaux.
+
+**Statut :** Configuration initiale de l'Attack Lab terminée.
+
+---
+
+## 8. Prochaines étapes – Semaine 2
+
+La deuxième semaine sera consacrée à la reconnaissance initiale du réseau et à l'analyse du trafic.
+
+Les tâches prévues sont les suivantes :
+
+1. Effectuer un premier scan Nmap de la machine victime depuis Kali Linux.
+2. Installer et configurer Wireshark pour capturer le trafic réseau.
+3. Créer une fiche de tests contenant la date, l'attaque, la commande utilisée, le résultat attendu, le résultat observé, l'alerte détectée et son niveau de gravité.
+4. Préparer le premier schéma d'architecture du laboratoire.
+
+---
+
+**Fin du rapport – Semaine 1**
+
+**Projet :** Purple SOC – Attack Lab  
+**Environnement :** VirtualBox, Kali Linux, Ubuntu Linux et DVWA  
+**Réseau :** SOC-LAB
