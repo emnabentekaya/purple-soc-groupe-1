@@ -28,11 +28,11 @@ Les deux machines virtuelles sont connectées au même réseau **Internal Networ
 
 **Capture 1 : Configuration du réseau interne SOC-LAB sur Kali Linux**
 
-![ip-config-kali](kali-isolation.png)
+![ip-config-kali](screenshots/kali-isolation.png)
 
 **Capture 2 : Configuration du réseau interne SOC-LAB sur Ubuntu Linux**
 
-![ip-config-kali](ubuntu-isolation.png)
+![ip-config-kali](screenshots/ubuntu-isolation.png)
 
 ---
 
@@ -95,11 +95,11 @@ Le compte applicatif par défaut de DVWA a été utilisé pour la première conn
 
 **Capture d'écran 5 : Page de connexion de DVWA depuis Ubuntu**
 
-![](DVWA-login-ubuntu.png)
+![](screenshots/DVWA-login-ubuntu.png)
 
 **Capture d'écran 6 : Accès à DVWA depuis Kali Linux**
 
-![dvwa-kali](dvwa-kali.png)
+![dvwa-kali](screenshots/dvwa-kali.png)
 
 *Remarque : les mots de passe de la base de données et de l'application ne sont volontairement pas inclus dans cette documentation.*
 
@@ -117,11 +117,11 @@ Cette configuration permet aux machines virtuelles de communiquer entre elles sa
 
 **Capture d'écran 7 : Configuration du réseau SOC-LAB sur Kali Linux**
 
-![SOC-LAB sur Kali](kali-isolation.png)
+![SOC-LAB sur Kali](screenshots/kali-isolation.png)
 
 **Capture d'écran 8 : Configuration du réseau SOC-LAB sur Ubuntu**
 
-![réseau SOC-LAB sur Ubuntu](ubuntu-isolation.png)
+![réseau SOC-LAB sur Ubuntu](screenshots/ubuntu-isolation.png)
 
 ### 4.2. Configuration des adresses IP statiques
 
@@ -136,11 +136,11 @@ Aucune passerelle par défaut ni aucun serveur DNS n'a été configuré pour ce 
 
 **Capture d'écran 9 : Configuration IP statique sur Kali Linux**
 
-![ip-config-kali](kali-ip-config.png)
+![ip-config-kali](screenshots/kali-ip-config.png)
 
 **Capture d'écran 10 : Configuration IP statique sur Ubuntu**
 
-![](ubuntu-ip-config.png)
+![](screenshots/ubuntu-ip-config.png)
 
 ### 4.3. Vérification de la connectivité entre les machines
 
@@ -162,11 +162,11 @@ ping -c 4 192.168.10.20
 
 **Capture d'écran 11 : Test de connectivité depuis Kali vers Ubuntu**
 
-![Test de connectivité depuis Kali vers Ubuntu](connectivity-test-kali.png)
+![Test de connectivité depuis Kali vers Ubuntu](screenshots/connectivity-test-kali.png)
 
 **Capture d'écran 12 : Test de connectivité depuis Ubuntu vers Kali**
 
-![](connectivity-test-ubuntu.png)
+![](screenshots/connectivity-test-ubuntu.png)
 
 ### 4.4. Vérification de l'isolation Internet
 
@@ -184,11 +184,11 @@ Cette configuration permet donc aux machines de communiquer entre elles tout en 
 
 **Capture d'écran 13 : Vérification de l'absence de connexion Internet depuis Kali**
 
-![](kali-internet-ping.png)
+![](screenshots/kali-internet-ping.png)
 
 **Capture d'écran 14 : Vérification de l'absence de connexion Internet depuis Ubuntu**
 
-![](ping-internet-ubuntu.png)
+![](screenshots/ping-internet-ubuntu.png)
 
 ---
 
@@ -205,11 +205,11 @@ Ces snapshots constituent des points de restauration permettant de retrouver l'�
 
 **Capture d'écran 15 : Snapshot de la machine virtuelle Ubuntu**
 
-![](ubuntu-snapshot.png)
+![](screenshots/ubuntu-snapshot.png)
 
 **Capture d'écran 16 : Snapshot de la machine virtuelle Kali Linux**
 
-![](kali-snapshot.png)
+![](screenshots/kali-snapshot.png)
 
 ---
 

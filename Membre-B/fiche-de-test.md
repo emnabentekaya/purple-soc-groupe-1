@@ -30,7 +30,7 @@
 
 **Preuve :** capture d'écran du premier scan Nmap.
 
-![Capture nmap 192.168.10.10](nmap-vm-up.png)
+![Capture nmap 192.168.10.10](screenshots/nmap-vm-up.png)
 
 ---
 
@@ -49,7 +49,7 @@
 
 **Preuve :** capture d'écran du résultat Nmap avec identification de version.
 
-![Capture nmap -sV 192.168.10.10](nmap%20-sV.png)
+![Capture nmap -sV 192.168.10.10](screenshots/nmap%20-sV.png)
 
 ---
 
@@ -75,7 +75,7 @@
 
 **Preuve :** capture d'écran Wireshark montrant les échanges TCP.
 
-![](wireshark.png)
+![](screenshots/wireshark.png)
 
 ---
 
@@ -135,6 +135,6 @@ L'analyse confirme les résultats du scan Nmap :
 - Adresse IP destination : `192.168.10.10`
 - Filtre Wireshark : `ip.addr == 192.168.10.10`
 
-![](3-way-handshake-80.png)
+![](screenshots/3-way-handshake-80.png)
 
-![](wireshark-ip-filtered.png)
+![](screenshots/wireshark-ip-filtered.png)
