@@ -13,39 +13,26 @@ Le laboratoire est composé de deux machines virtuelles :
 
 Toutes les expérimentations doivent être réalisées exclusivement dans cet environnement isolé.
 
-## 2. Mise en place de l'environnement
+## 2. Environnement de virtualisation et configuration du laboratoire
 
-### 2.1. Plateforme de virtualisation
+La plateforme de virtualisation utilisée est Oracle VirtualBox. Deux machines virtuelles ont été créées afin de mettre en place un environnement de test isolé.
 
-- Logiciel de virtualisation : Oracle VirtualBox.
-- Machines virtuelles : Kali Linux et Ubuntu Linux.
-- Type de réseau : Internal Network (Réseau interne).
-- Nom du réseau interne : `SOC-LAB`.
+| Machine | Système d'exploitation | Rôle | Adresse IP | Interface réseau |
+|---|---|---|---|---|
+| Attaquant | Kali Linux | Machine d'attaque | 192.168.10.20 | eth0 |
+| Victime | Ubuntu Linux | Hébergement de DVWA | 192.168.10.10 | enp0s3 |
 
-**Capture d'écran 1 : Configuration du réseau interne dans VirtualBox**
+Les deux machines virtuelles sont connectées au même réseau **Internal Network**, nommé `SOC-LAB`, permettant leur communication sans accès direct au réseau local physique ni à Internet.
 
-[Emplacement réservé à la capture d'écran]
+### Captures d'écran : Configuration réseau des machines virtuelles
 
----
-
-### 2.2. Machines virtuelles
-
-| Machine | Système d'exploitation | Rôle | Adresse IP |
-|---|---|---|---|
-| Attaquant | Kali Linux | Machine d'attaque | 192.168.10.20 |
-| Victime | Ubuntu Linux | Hébergement de DVWA | 192.168.10.10 |
-
-Interfaces réseau utilisées :
-
-- Kali Linux : `eth0`
-- Ubuntu Linux : `enp0s3`
-
-**Capture d'écran 2 : Machines virtuelles configurées dans VirtualBox**
-
+**Capture 1 : Configuration du réseau interne SOC-LAB sur Kali Linux**
 
 ![ip-config-kali](kali-isolation.png)
-![ip-config-kali](ubuntu-isolation.png)
 
+**Capture 2 : Configuration du réseau interne SOC-LAB sur Ubuntu Linux**
+
+![ip-config-kali](ubuntu-isolation.png)
 
 ---
 
@@ -108,7 +95,7 @@ Le compte applicatif par défaut de DVWA a été utilisé pour la première conn
 
 **Capture d'écran 5 : Page de connexion de DVWA depuis Ubuntu**
 
-[Emplacement réservé à la capture d'écran]
+![](DVWA-login-ubuntu.png)
 
 **Capture d'écran 6 : Accès à DVWA depuis Kali Linux**
 
@@ -153,7 +140,7 @@ Aucune passerelle par défaut ni aucun serveur DNS n'a été configuré pour ce 
 
 **Capture d'écran 10 : Configuration IP statique sur Ubuntu**
 
-[Emplacement réservé à la capture d'écran]
+![](ubuntu-ip-config.png)
 
 ### 4.3. Vérification de la connectivité entre les machines
 
@@ -179,7 +166,7 @@ ping -c 4 192.168.10.20
 
 **Capture d'écran 12 : Test de connectivité depuis Ubuntu vers Kali**
 
-[Emplacement réservé à la capture d'écran]
+![](connectivity-test-ubuntu.png)
 
 ### 4.4. Vérification de l'isolation Internet
 
@@ -197,11 +184,11 @@ Cette configuration permet donc aux machines de communiquer entre elles tout en 
 
 **Capture d'écran 13 : Vérification de l'absence de connexion Internet depuis Kali**
 
-[Emplacement réservé à la capture d'écran]
+![](kali-internet-ping.png)
 
 **Capture d'écran 14 : Vérification de l'absence de connexion Internet depuis Ubuntu**
 
-[Emplacement réservé à la capture d'écran]
+![](ping-internet-ubuntu.png)
 
 ---
 
@@ -218,11 +205,11 @@ Ces snapshots constituent des points de restauration permettant de retrouver l'�
 
 **Capture d'écran 15 : Snapshot de la machine virtuelle Ubuntu**
 
-[Emplacement réservé à la capture d'écran]
+![](ubuntu-snapshot.png)
 
 **Capture d'écran 16 : Snapshot de la machine virtuelle Kali Linux**
 
-[Emplacement réservé à la capture d'écran]
+![](kali-snapshot.png)
 
 ---
 
