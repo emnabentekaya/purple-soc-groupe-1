@@ -61,7 +61,7 @@ Le répertoire d'installation de l'application est :
 
 **Capture d'écran 3 : Répertoire d'installation de DVWA sur Ubuntu**
 
-[Emplacement réservé à la capture d'écran]
+![Répertoire d'installation de DVWA sur Ubuntu](screenshots/DVWA-intalled.png)
 
 ---
 
@@ -79,7 +79,7 @@ L'initialisation de la base de données a ensuite été effectuée depuis la pag
 
 **Capture d'écran 4 : Configuration de la base de données DVWA**
 
-[Emplacement réservé à la capture d'écran]
+![Configuration de la base de données DVWA](screenshots/db-setup.png)
 
 ### 3.4. Accès à l'application
 
