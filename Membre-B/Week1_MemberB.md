@@ -243,18 +243,6 @@ Les objectifs de la première semaine ont été atteints :
 
 ---
 
-## 8. Prochaines étapes – Semaine 2
-
-La deuxième semaine sera consacrée à la reconnaissance initiale du réseau et à l'analyse du trafic.
-
-Les tâches prévues sont les suivantes :
-
-1. Effectuer un premier scan Nmap de la machine victime depuis Kali Linux.
-2. Installer et configurer Wireshark pour capturer le trafic réseau.
-3. Créer une fiche de tests contenant la date, l'attaque, la commande utilisée, le résultat attendu, le résultat observé, l'alerte détectée et son niveau de gravité.
-4. Préparer le premier schéma d'architecture du laboratoire.
-
----
 
 **Fin du rapport – Semaine 1**
 
