@@ -117,7 +117,7 @@ Cette configuration permet aux machines virtuelles de communiquer entre elles sa
 
 **Capture d'écran 7 : Configuration du réseau SOC-LAB sur Kali Linux**
 
-![SOC-LAB sur Kali](screenshots/kali-isolation.png)
+![réseau SOC-LAB sur Kali Linux](screenshots/kali-isolation.png)
 
 **Capture d'écran 8 : Configuration du réseau SOC-LAB sur Ubuntu**
 
@@ -136,11 +136,11 @@ Aucune passerelle par défaut ni aucun serveur DNS n'a été configuré pour ce 
 
 **Capture d'écran 9 : Configuration IP statique sur Kali Linux**
 
-![ip-config-kali](screenshots/kali-ip-config.png)
+![Configuration IP statique sur Kali Linux](screenshots/kali-ip-config.png)
 
 **Capture d'écran 10 : Configuration IP statique sur Ubuntu**
 
-![ip-config-ubuntu](screenshots/ubuntu-ip-config.png)
+![Configuration IP statique sur Ubuntu](screenshots/ubuntu-ip-config.png)
 
 ### 4.3. Vérification de la connectivité entre les machines
 
@@ -166,7 +166,7 @@ ping -c 4 192.168.10.20
 
 **Capture d'écran 12 : Test de connectivité depuis Ubuntu vers Kali**
 
-![](screenshots/connectivity-test-ubuntu.png)
+![Test de connectivité depuis Ubuntu vers Kali](screenshots/connectivity-test-ubuntu.png)
 
 ### 4.4. Vérification de l'isolation Internet
 
@@ -184,11 +184,11 @@ Cette configuration permet donc aux machines de communiquer entre elles tout en 
 
 **Capture d'écran 13 : Vérification de l'absence de connexion Internet depuis Kali**
 
-![](screenshots/kali-internet-ping.png)
+![Vérification de l'absence de connexion Internet depuis Kali](screenshots/kali-internet-ping.png)
 
 **Capture d'écran 14 : Vérification de l'absence de connexion Internet depuis Ubuntu**
 
-![](screenshots/ping-internet-ubuntu.png)
+![Vérification de l'absence de connexion Internet depuis Ubuntu](screenshots/ping-internet-ubuntu.png)
 
 ---
 
