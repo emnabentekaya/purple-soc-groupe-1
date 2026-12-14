@@ -95,11 +95,11 @@ Le compte applicatif par défaut de DVWA a été utilisé pour la première conn
 
 **Capture d'écran 5 : Page de connexion de DVWA depuis Ubuntu**
 
-![](screenshots/DVWA-login-ubuntu.png)
+![Page de connexion de DVWA depuis Ubuntu](screenshots/DVWA-login-ubuntu.png)
 
 **Capture d'écran 6 : Accès à DVWA depuis Kali Linux**
 
-![dvwa-kali](screenshots/dvwa-kali.png)
+![Accès à DVWA depuis Kali Linux](screenshots/dvwa-kali.png)
 
 *Remarque : les mots de passe de la base de données et de l'application ne sont volontairement pas inclus dans cette documentation.*
 
@@ -140,7 +140,7 @@ Aucune passerelle par défaut ni aucun serveur DNS n'a été configuré pour ce 
 
 **Capture d'écran 10 : Configuration IP statique sur Ubuntu**
 
-![](screenshots/ubuntu-ip-config.png)
+![ip-config-ubuntu](screenshots/ubuntu-ip-config.png)
 
 ### 4.3. Vérification de la connectivité entre les machines
 
