@@ -14,7 +14,22 @@
 | Interface de capture | eth0 |
 
 ---
+## 2. Schéma de l'architecture réseau
 
+Le schéma suivant présente l'architecture réseau utilisée durant les tests de la deuxième semaine.
+
+L'environnement comprend deux machines virtuelles connectées au réseau interne `SOC-LAB` de VirtualBox :
+
+- Kali Linux (`192.168.10.20`) : machine attaquante.
+- Ubuntu Linux (`192.168.10.10`) : machine cible hébergeant DVWA.
+
+Le réseau est isolé d'Internet afin de garantir que les expérimentations restent limitées à l'environnement du laboratoire.
+
+**Figure 1 : Schéma de l'architecture réseau initiale de l'Attack Lab**
+
+![Schéma de l'architecture réseau](screenshots/Schéma%20du%20réseau%20Purple%20SOC%20isolé.png)
+
+*Remarque : cette architecture est identique à celle mise en place et documentée durant la première semaine. Wazuh n'est pas encore intégré à cette étape.*
 ### TEST 01 – Scan des ports TCP
 
 | Champ | Description |
