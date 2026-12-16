@@ -122,8 +122,16 @@ Cette configuration permet aux machines virtuelles de communiquer entre elles sa
 **Capture d'écran 8 : Configuration du réseau SOC-LAB sur Ubuntu**
 
 ![réseau SOC-LAB sur Ubuntu](screenshots/ubuntu-isolation.png)
+### 4.2. Schéma de l'architecture réseau
 
-### 4.2. Configuration des adresses IP statiques
+Le schéma suivant présente l'architecture réseau initiale de l'Attack Lab. Les deux machines virtuelles communiquent à travers le réseau interne `SOC-LAB` de VirtualBox, sans accès direct à Internet ni au réseau physique.
+
+**Figure 1 : Schéma de l'architecture réseau initiale de l'Attack Lab**
+
+![Schéma de l'architecture réseau initiale](screenshots/Schéma%20du%20réseau%20Purple%20SOC%20isolé.png)
+
+Cette architecture permet de réaliser des tests de reconnaissance et des simulations d'attaques dans un environnement contrôlé et isolé.
+### 4.3. Configuration des adresses IP statiques
 
 Des adresses IPv4 statiques ont été configurées à travers les paramètres réseau de chaque système d'exploitation.
 
@@ -142,7 +150,7 @@ Aucune passerelle par défaut ni aucun serveur DNS n'a été configuré pour ce 
 
 ![Configuration IP statique sur Ubuntu](screenshots/ubuntu-ip-config.png)
 
-### 4.3. Vérification de la connectivité entre les machines
+### 4.4. Vérification de la connectivité entre les machines
 
 La communication entre les deux machines a été testée dans les deux sens à l'aide de la commande `ping`.
 
@@ -168,7 +176,7 @@ ping -c 4 192.168.10.20
 
 ![Test de connectivité depuis Ubuntu vers Kali](screenshots/connectivity-test-ubuntu.png)
 
-### 4.4. Vérification de l'isolation Internet
+### 4.5. Vérification de l'isolation Internet
 
 La connectivité Internet a également été testée depuis les deux machines virtuelles à l'aide de la commande :
 
