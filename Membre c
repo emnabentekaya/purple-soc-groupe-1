@@ -1,0 +1,123 @@
+# RAPPORT D'AVANCEMENT
+ 
+## Projet : Basic SIEM Setup – Wazuh
+ 
+### Groupe 1 – Membre C : Gestion des agents et tableau de bord
+ 
+**Période :** 9 décembre – 22 décembre 2026
+ 
+***
+ 
+## 1. Présentation générale
+ 
+Dans le cadre du projet Basic SIEM Setup, le Membre C du Groupe 1 est chargé de la préparation des machines clientes, de l'installation et de la configuration des agents Wazuh sous Linux et Windows, ainsi que de la préparation du tableau de bord et du guide utilisateur.
+ 
+L'objectif principal est de permettre la collecte et la surveillance des événements provenant de plusieurs systèmes à travers la plateforme Wazuh.
+ 
+## 2. Première réunion – Semaine 1 (9 au 15 décembre 2026)
+ 
+### Objectifs
+ 
+- Préparer les machines clientes Linux et Windows.
+- Étudier la documentation officielle des agents Wazuh.
+- Identifier les événements importants à surveiller.
+- Participer à l'organisation du dépôt GitHub du groupe.
+
+ 
+### Travaux attribués au Membre C
+ 
+**1. Préparation des machines clientes**
+ 
+Préparation de deux environnements destinés à recevoir les agents Wazuh :
+ 
+- Une machine Linux.
+- Une machine Windows (version d'évaluation).
+
+ 
+**2. Étude des agents Wazuh**
+ 
+Consultation de la documentation officielle afin de comprendre le fonctionnement des agents, leur installation et leur communication avec le serveur Wazuh.
+ 
+**3. Identification des éléments à surveiller**
+ 
+Les principaux éléments retenus sont :
+ 
+- Les connexions au système.
+- Les modifications des fichiers.
+- Les processus en cours d'exécution.
+
+ 
+**4. Organisation du projet**
+ 
+Participation à la création du dépôt GitHub et à la préparation du fichier README pour centraliser la documentation du projet.
+ 
+### Résultats attendus
+ 
+- Deux machines clientes préparées.
+- Documentation des agents étudiée.
+- Liste des éléments à surveiller identifiée.
+- Dépôt GitHub et README préparés.
+
+ 
+## 3. Deuxième réunion – Semaine 2 (16 au 22 décembre 2026)
+ 
+### Objectifs
+ 
+L'objectif de cette étape est de connecter le premier agent Linux au serveur Wazuh et de vérifier la transmission des événements vers la plateforme centrale.
+ 
+### Travaux attribués au Membre C
+ 
+**1. Installation du premier agent Linux**
+ 
+Collaboration avec le Membre A pour enregistrer le premier agent Linux sur le serveur Wazuh.
+ 
+**2. Configuration et communication**
+ 
+Préparation de la configuration nécessaire pour permettre à l'agent Linux de communiquer avec le serveur Wazuh.
+ 
+**3. Vérification des événements**
+ 
+Vérification de la réception des événements générés par la machine Linux au niveau du serveur Wazuh.
+ 
+**4. Architecture du système**
+ 
+Participation à la préparation du premier schéma d'architecture présentant les machines clientes, les agents et le serveur central Wazuh.
+ 
+### Résultats attendus
+ 
+- Premier agent Linux enregistré.
+- Communication entre l'agent et le serveur vérifiée.
+- Réception des événements contrôlée.
+- Premier schéma d'architecture préparé.
+
+ 
+## 4. Technologies et outils utilisés
+ 
+- Wazuh SIEM.
+- Wazuh Agent.
+- Ubuntu Server 24.04 LTS.
+- Windows.
+- VirtualBox.
+- GitHub.
+- Wazuh Dashboard.
+
+ 
+## 5. Prochaines étapes
+ 
+Pour les semaines suivantes, les tâches du Membre C seront :
+ 
+- Installer et configurer l'agent Wazuh sur Windows.
+- Vérifier la remontée des événements liés aux connexions, fichiers et processus.
+- Créer et personnaliser le tableau de bord.
+- Préparer le guide utilisateur.
+- Tester la documentation sur une nouvelle machine virtuelle.
+
+ 
+## 6. Conclusion
+ 
+Durant les deux premières semaines du projet, le travail du Membre C est principalement orienté vers la préparation des machines clientes, l'étude des agents Wazuh et la mise en place de la communication entre les agents et le serveur central.
+ 
+Ces étapes constituent une base essentielle pour assurer la surveillance des systèmes Linux et Windows et permettre la réalisation des prochaines étapes du projet Basic SIEM Setup.
+ 
+**Groupe :** 1
+**Responsable :** Membre C
