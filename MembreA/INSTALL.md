@@ -1,7 +1,7 @@
 # INSTALL.md — Serveur SIEM Wazuh (Groupe 1)
 
 > Responsable : Membre A (serveur SIEM)
-> Dernière mise à jour : 14 décembre 2026
+> Dernière mise à jour : 21 décembre 2026
 > Objectif : permettre à une personne extérieure au groupe de refaire l'installation seule.
 
 ---
@@ -132,7 +132,68 @@ Résultat attendu : page **Overview**, « no agents registered », alertes du se
 
 ---
 
-## 9. Arrêt et redémarrage
+## 9. Accès à distance avec Tailscale (membres A et C)
+
+Le serveur tourne sur le PC du membre A. Pour que C (et les autres) le joignent à distance **sans l'exposer sur Internet**, on utilise **Tailscale**, un VPN privé et chiffré : seules les personnes invitées accèdent au serveur.
+
+> Remarque : l'adresse IP privée en mode pont (ex. `192.168.1.85`) ne fonctionne que sur le réseau local du membre A. Elle ne suffit pas pour un accès à distance.
+
+### 9.1 Côté serveur (membre A)
+
+1. Installer Tailscale dans la VM serveur :
+```bash
+curl -fsSL https://tailscale.com/install.sh | sh
+```
+> Clavier AZERTY : le `|` se tape avec **AltGr + 6**.
+
+2. Connecter le serveur au compte Tailscale :
+```bash
+sudo tailscale up
+```
+Un lien `https://login.tailscale.com/a/...` s'affiche : l'ouvrir dans un navigateur sur le PC, se connecter, puis valider l'appareil **wazuhh-server**.
+(Variante : `sudo tailscale up --qr` affiche un QR code à scanner avec un téléphone.)
+
+3. Récupérer l'adresse Tailscale du serveur :
+```bash
+tailscale ip -4
+```
+Résultat attendu : une adresse en `100.x.x.x` (ici `100.67.141.107`).
+
+4. Sur `login.tailscale.com/admin/machines`, ligne **wazuhh-server**, menu **⋯** :
+   - **Disable key expiry** (sinon le serveur se déconnecte après un certain temps) ;
+   - **Share…** → générer un lien d'invitation, **un lien par personne**, envoyé **en privé**.
+
+> 🔒 Les liens d'invitation ne doivent jamais être mis dans le dépôt. Un lien qui a fuité se révoque depuis **Share…**.
+
+Tailscale redémarre automatiquement avec la VM : l'adresse `100.x.x.x` reste la même.
+
+### 9.2 Côté membre C (machine de l'agent)
+
+1. Installer Tailscale :
+   - dans la **VM Linux** qui portera l'agent :
+     ```bash
+     curl -fsSL https://tailscale.com/install.sh | sh
+     sudo tailscale up
+     ```
+   - sur son **PC** (tailscale.com/download) pour ouvrir le tableau de bord.
+2. Ouvrir le lien d'invitation reçu du membre A et l'accepter.
+3. Vérifier que le serveur répond :
+```bash
+ping -c 3 100.67.141.107
+```
+4. Accès :
+   - tableau de bord : `https://100.67.141.107` (certificat auto-signé → Paramètres avancés → Continuer) ;
+   - agent Wazuh : version **4.14**, adresse du manager `100.67.141.107`, ports **1514/1515**.
+
+### 9.3 Contraintes
+
+- Le serveur n'est joignable que si **le PC du membre A et la VM sont allumés** : fixer des créneaux.
+- Pour laisser tourner la VM sans fenêtre : VirtualBox → flèche à côté de **Démarrer** → **Démarrage sans affichage**.
+- Désactiver la mise en veille du PC pendant les créneaux.
+
+---
+
+## 10. Arrêt et redémarrage
 
 Arrêter proprement :
 ```bash
@@ -144,7 +205,7 @@ Redémarrer : démarrer la VM, **attendre 2 à 3 minutes** que Wazuh démarre, p
 
 ---
 
-## 10. Problèmes rencontrés et solutions
+## 11. Problèmes rencontrés et solutions
 
 | Problème | Cause | Solution |
 |---|---|---|
@@ -152,11 +213,15 @@ Redémarrer : démarrer la VM, **attendre 2 à 3 minutes** que Wazuh démarre, p
 | `Login incorrect` après la mise à jour | Disposition du clavier changée pendant `apt upgrade` | Retaper le mot de passe avec la bonne disposition |
 | `Connection refused` en SSH | Commande tapée dans la VM au lieu de Windows / redirection non enregistrée | Taper `ssh` dans PowerShell ; cliquer OK dans les deux fenêtres de configuration |
 | Message « New release 26.04.1 available » | Ubuntu propose la mise à niveau | **Ignorer** : rester en 24.04 |
+| IP `10.0.2.15` inutilisable par les autres membres | Mode NAT : adresse interne à VirtualBox | Passage en **Bridged Adapter** (IP `192.168.x.x`), puis Tailscale pour l'accès à distance |
+| `ssh` vers l'IP en mode pont : *Connection timed out* | Liaison hôte ↔ VM en pont sur Wi-Fi | Travailler dans la fenêtre VirtualBox, ou passer par l'adresse Tailscale |
+| `ip` non reconnu | Commande tapée dans Windows | Taper les commandes Linux après le prompt `chahd@wazuhh-server:~$` |
 
 ---
 
-## 11. Prochaines étapes
+## 12. Prochaines étapes
 
-- [ ] Réseau commun avec les VM des agents (membre C) et du laboratoire (membre B)
-- [ ] Enregistrer le premier agent Linux (agent version 4.14, ports 1514/1515)
+- [x] Accès à distance par Tailscale
+- [ ] Enregistrer le premier agent Linux (agent version 4.14, manager `100.67.141.107`)
+- [ ] Créer un compte API en lecture seule pour le groupe 3
 - [ ] Semaine 3 : exporter la VM (`.ova`) pour le groupe 3 + page « ajouter un agent / interroger l'API »
